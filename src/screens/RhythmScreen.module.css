@@ -1,0 +1,19 @@
+.cards { display: flex; justify-content: center; gap: var(--s3); direction: ltr; margin-bottom: var(--s3); flex-wrap: wrap; }
+.card {
+  background: var(--paper); border-radius: 18px; box-shadow: var(--edge); padding: 8px 14px 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 76px;
+  transition: transform var(--t-press) var(--ease-out), background-color var(--t-press) ease;
+}
+.card.on { background: var(--note-e); transform: translateY(-4px); }
+.card span { font-size: var(--fs-label); font-weight: 700; }
+.drumWrap { flex: 1; min-height: 0; display: grid; place-items: center; padding-bottom: 8px; }
+.drum {
+  width: min(40vh, 260px, 60vw); aspect-ratio: 1; border-radius: 50%; border: 0;
+  background: radial-gradient(circle at 50% 45%, var(--paper) 0 58%, #EADBC2 59% 64%, var(--note-c) 65%);
+  box-shadow: 0 8px 0 #A8343A; display: grid; place-items: center; color: var(--lacquer);
+  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out);
+}
+.drum:active { transform: translateY(6px); box-shadow: 0 2px 0 #A8343A; }
+.count { display: flex; gap: 6px; }
+.count i { width: 14px; height: 14px; border-radius: 50%; background: rgba(43, 35, 64, 0.2); }
+.count i.on { background: var(--note-c); }

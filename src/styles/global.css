@@ -1,0 +1,20 @@
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--maple); color: var(--lacquer); font-family: var(--font);
+  font-size: var(--fs-body); line-height: 1.4; overflow: hidden;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation;
+  overscroll-behavior: none;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--lacquer); outline-offset: 3px; }
+.screen {
+  height: 100%; display: flex; flex-direction: column; position: relative;
+  padding: calc(var(--s3) + var(--safe-t)) calc(var(--s4) + var(--safe-r)) calc(var(--s3) + var(--safe-b)) calc(var(--s4) + var(--safe-l));
+  animation: screen-in var(--t-screen) var(--ease-out);
+}
+@keyframes screen-in { from { opacity: 0; } to { opacity: 1; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+}

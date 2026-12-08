@@ -1,0 +1,25 @@
+/* Do-Re-Mini visual system — "a painted wooden toy". */
+:root {
+  --lacquer: #2B2340;   /* text, black keys, dark panels */
+  --maple: #EFC88B;     /* page */
+  --paper: #FFF8EC;     /* white keys, panels */
+  --grain: #D9A962;     /* block edge shadows only */
+  --ink2: #5E5570;      /* secondary text on paper */
+
+  --note-c: #E5484D; --note-d: #F2832B; --note-e: #F5C518; --note-f: #3DB46D;
+  --note-g: #2FA8E0; --note-a: #5B5FD6; --note-b: #D9539E;
+
+  --font: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+  --fs-label: 14px; --fs-body: 17px; --fs-heading: 22px; --fs-title: 28px; --fs-display: 40px;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --r-tile: 24px; --r-key: 12px; --r-full: 999px;
+  --edge: 0 4px 0 var(--grain);
+  --edge-dark: 0 4px 0 rgba(0, 0, 0, 0.25);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-press: 100ms; --t-screen: 200ms; --t-reward: 600ms;
+  --safe-l: env(safe-area-inset-left, 0px); --safe-r: env(safe-area-inset-right, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
+}

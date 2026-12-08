@@ -1,0 +1,15 @@
+.path {
+  display: flex; align-items: center; gap: 10px; direction: ltr; overflow: hidden;
+  background: var(--paper); border-radius: var(--r-tile); box-shadow: var(--edge);
+  padding: 10px 16px; min-height: 68px; margin-bottom: var(--s3);
+}
+.ball {
+  flex: none; height: 44px; border-radius: 22px; display: grid; place-items: center;
+  background: var(--k); color: #fff; font-weight: 700; font-size: 16px;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.18);
+  transition: opacity var(--t-screen) ease, transform var(--t-screen) var(--ease-out);
+}
+.ball.dark { color: var(--lacquer); }
+.ball.black { background: var(--lacquer); }
+.ball.done { opacity: 0.25; transform: scale(0.85); }
+.ball.now { outline: 4px solid var(--lacquer); outline-offset: 3px; transform: scale(1.08); }

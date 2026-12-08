@@ -1,0 +1,10 @@
+.reward {
+  height: 100%; background: var(--lacquer); color: var(--paper); display: flex; align-items: center; justify-content: center;
+  gap: var(--s6); padding: var(--s5); flex-wrap: wrap; text-align: center;
+}
+.badge { animation: in var(--t-reward) var(--ease-out) both; }
+.text { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
+.text h1 { font-size: var(--fs-display); margin: 0; line-height: 1.1; }
+.text p { margin: 0 0 var(--s3); color: #E5DCF2; }
+.row { display: flex; gap: var(--s3); flex-wrap: wrap; justify-content: center; }
+@keyframes in { from { opacity: 0; transform: scale(0.9) rotate(-8deg); } to { opacity: 1; transform: none; } }

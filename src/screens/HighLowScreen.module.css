@@ -1,0 +1,13 @@
+.pair { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin-top: var(--s2); }
+.choice {
+  border: 0; border-radius: var(--r-tile); display: flex; flex-direction: column; align-items: center;
+  font-size: var(--fs-title); font-weight: 700; color: var(--lacquer); padding: var(--s4);
+  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out);
+}
+.choice:active { transform: translateY(4px); }
+.high { background: #BFE6F7; box-shadow: 0 6px 0 #7FB9D3; justify-content: flex-start; }
+.low { background: #BDE5C8; box-shadow: 0 6px 0 #7DBA8E; justify-content: flex-end; }
+.dot { width: 64px; height: 64px; border-radius: 50%; background: var(--k); box-shadow: inset 0 -6px 0 rgba(0,0,0,.18); margin: var(--s2); }
+.high .dot { --k: var(--note-g); }
+.low .dot { --k: var(--note-f); }
+.choice.right { outline: 5px solid var(--lacquer); }

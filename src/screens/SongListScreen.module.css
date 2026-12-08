@@ -1,0 +1,13 @@
+.list { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: var(--s3); align-content: start; padding-bottom: var(--s4); }
+.song {
+  border: 0; border-radius: var(--r-tile); background: var(--paper); box-shadow: var(--edge); padding: var(--s3) var(--s4);
+  display: flex; flex-direction: column; gap: var(--s2); text-align: start; min-height: 104px;
+  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out);
+}
+.song:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--grain); }
+.song b { font-size: var(--fs-body); line-height: 1.2; }
+.balls { display: flex; gap: 4px; direction: ltr; }
+.balls i { width: 18px; height: 18px; border-radius: 50%; background: var(--k); }
+.foot { display: flex; justify-content: space-between; align-items: center; }
+.locked { opacity: 0.45; }
+.lockNote { font-size: var(--fs-label); color: var(--ink2); display: inline-flex; gap: 4px; align-items: center; }

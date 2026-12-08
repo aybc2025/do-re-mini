@@ -1,0 +1,40 @@
+.board {
+  position: relative; display: flex; flex: 1; min-height: 120px; max-height: 320px;
+  direction: ltr; /* low notes stay on the left, in every language */
+  background: var(--lacquer); border-radius: 18px 18px 22px 22px; padding: 10px 6px 8px;
+  touch-action: none;
+}
+.white {
+  flex: 1; margin: 0 2px; position: relative; border: 0; padding: 0;
+  background: var(--paper); border-radius: 4px 4px var(--r-key) var(--r-key);
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch;
+  box-shadow: 0 5px 0 #CDBFA6; transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out);
+}
+.band {
+  height: 32%; min-height: 40px; border-radius: 0 0 var(--r-key) var(--r-key);
+  background: var(--k); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: #fff; font-weight: 700; font-size: 18px; line-height: 1;
+}
+.band.dark { color: var(--lacquer); }
+.shape { width: clamp(14px, 3.2vw, 24px); height: auto; }
+.white.down { transform: translateY(4px); box-shadow: 0 1px 0 #CDBFA6; }
+.black {
+  position: absolute; top: 10px; height: 58%; border: 0; padding: 0; z-index: 2;
+  background: #3B3157; border-radius: 0 0 8px 8px; box-shadow: 0 5px 0 #120D1D, inset 0 -6px 0 #2B2340;
+  transition: transform var(--t-press) var(--ease-out), box-shadow var(--t-press) var(--ease-out);
+}
+.black.down { transform: translateY(3px); box-shadow: 0 1px 0 #120D1D, inset 0 -3px 0 #2B2340; }
+.black.found { background: var(--note-f); box-shadow: 0 5px 0 #1E7A44; }
+.white.found .band { box-shadow: inset 0 0 0 4px var(--lacquer); }
+.dim { opacity: 0.35; }
+
+/* Glow: the key the child should press next. Pulsing ring on a pseudo-element (opacity only). */
+.glow::after {
+  content: ''; position: absolute; inset: -6px -5px -10px; border-radius: 10px 10px 16px 16px;
+  border: 5px solid #fff; box-shadow: 0 0 18px 6px var(--k, #fff);
+  animation: pulse 1.2s var(--ease-in-out) infinite alternate; pointer-events: none;
+}
+.white.glow { background: color-mix(in oklch, var(--k) 38%, var(--paper)); }
+.black.glow { --k: #fff; background: #6A5C93; }
+@keyframes pulse { from { opacity: 0.35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .glow::after { animation: none; opacity: 1; } }

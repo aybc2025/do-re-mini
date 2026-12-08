@@ -16,7 +16,7 @@ export default function GroupsScreen({ kind, onDone, onHome }) {
   const say = useSpeech();
   const [cheerEvent, cheer] = useCheer();
   const game = useGroupsGame(kind, {
-    onStep: (complete) => (complete ? cheer() : playTone(1046.5, { length: 0.2, at: 0.15 })),
+    onStep: (complete) => (complete ? setTimeout(() => cheer(), 600) : playTone(1046.5, { length: 0.2, at: 0.35 })),
     onFinish: onDone,
   });
   const name = (L) => (settings.noteNames === 'letters' ? L : NOTE_STYLE[L].solfege[settings.lang]);
@@ -44,7 +44,7 @@ export default function GroupsScreen({ kind, onDone, onHome }) {
       </div>
       <Prompt>{prompt}</Prompt>
       <div className={s.stage}>
-        <Keyboard low={low} high={high} onPress={game.press} found={game.found} />
+        <Keyboard low={low} high={high} onPress={game.press} found={game.found} glow={game.hint} />
       </div>
       <Cheer event={cheerEvent} />
     </div>

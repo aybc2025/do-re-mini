@@ -33,7 +33,7 @@ export function useSongPlayer(song, { onFinish, onCorrect }) {
       const next = cursor + 1;
       if (next >= song.notes.length) {
         setMode('done');
-        later(() => onFinish(starsFor(misses, 2, 6)), 1300);
+        later(() => onFinish(starsFor(misses, 2, 6)), 2000);
       } else {
         setCursor(next);
         onCorrect?.(next);

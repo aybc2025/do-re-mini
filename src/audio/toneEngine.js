@@ -36,6 +36,13 @@ export function playTone(f, { at = 0, length = 1 } = {}) {
   voice(f, t, dur, 'triangle', 0.5);
   voice(f * 2, t, dur * 0.6, 'sine', 0.18);
   voice(f * 3.9, t, 0.25, 'sine', 0.08);
+  // Phone speakers barely play below ~250 Hz: give low notes strong upper partials
+  // so the ear still hears their pitch (and hears them as clearly low).
+  if (f < 250) {
+    voice(f * 2, t, dur * 0.8, 'triangle', 0.35);
+    voice(f * 3, t, dur * 0.5, 'sine', 0.18);
+    voice(f * 4, t, dur * 0.3, 'sine', 0.1);
+  }
 }
 
 export function playClap({ at = 0 } = {}) {

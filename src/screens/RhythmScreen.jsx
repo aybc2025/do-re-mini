@@ -19,7 +19,7 @@ export default function RhythmScreen({ onDone, onHome }) {
   const { t, progress } = useAppState();
   const say = useSpeech();
   const [cheerEvent, cheer] = useCheer();
-  const game = useRhythm(progress.level, { onRoundWin: () => cheer(), onFinish: onDone, onRetry: () => say(t.echoAgain) });
+  const game = useRhythm(progress.level, { onRoundWin: () => setTimeout(() => cheer(), 450), onFinish: onDone, onRetry: () => say(t.echoAgain) });
 
   useEffect(() => { say(game.phase === 'play' ? t.rhythmPlay : game.phase === 'listen' ? t.rhythmListen : ''); }, [game.phase, say, t]);
 

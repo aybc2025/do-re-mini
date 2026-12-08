@@ -19,7 +19,11 @@ export default function SongScreen({ song, onDone, onHome }) {
   });
 
   useEffect(() => { say(song.title[settings.lang]); }, [song, say, settings.lang]);
-  useEffect(() => { if (player.mode === 'done') cheer(true); }, [player.mode, cheer]);
+  useEffect(() => {
+    if (player.mode !== 'done') return undefined;
+    const id = setTimeout(() => cheer(true), 750); // let the last note ring first
+    return () => clearTimeout(id);
+  }, [player.mode, cheer]);
 
   const glow = player.target && player.mode !== 'done' ? [player.target] : [];
   return (

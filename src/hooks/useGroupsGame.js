@@ -18,6 +18,8 @@ export function useGroupsGame(kind, { onStep, onFinish }) {
   const [step, setStep] = useState(0);
   const [found, setFound] = useState([]);
   const [misses, setMisses] = useState(0);
+  const [slips, setSlips] = useState(0); // wrong taps since the last good one
+  const [hint, setHint] = useState(false);
   const target = targets[step];
 
   const wanted = kind === 'findc'
@@ -28,9 +30,13 @@ export function useGroupsGame(kind, { onStep, onFinish }) {
     if (!target) return;
     const hit = wanted.includes(note) && !found.includes(note);
     if (!hit) {
-      if (!found.includes(note)) setMisses((m) => m + 1);
+      if (found.includes(note)) return;
+      setMisses((m) => m + 1);
+      // Stuck? After two slips, light up where the answers are for a moment.
+      if (slips + 1 >= 2) { setSlips(0); setHint(true); setTimeout(() => setHint(false), 1600); } else setSlips(slips + 1);
       return;
     }
+    setSlips(0);
     const add = kind === 'findc' ? [note] : groupOf(note);
     const nextFound = [...found, ...add];
     if (wanted.every((k) => nextFound.includes(k))) {
@@ -39,12 +45,12 @@ export function useGroupsGame(kind, { onStep, onFinish }) {
       setTimeout(() => {
         if (step + 1 >= targets.length) onFinish(starsFor(misses));
         else { setStep(step + 1); setFound([]); }
-      }, 1400);
+      }, 2000);
     } else {
       setFound(nextFound);
       onStep?.(false);
     }
-  }, [target, wanted, found, kind, step, targets.length, misses, onStep, onFinish]);
+  }, [target, wanted, found, kind, step, targets.length, misses, slips, onStep, onFinish]);
 
-  return { target, step, steps: targets.length, found, press };
+  return { target, step, steps: targets.length, found, press, hint: hint ? wanted.filter((k) => !found.includes(k)) : [] };
 }

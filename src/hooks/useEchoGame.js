@@ -4,6 +4,9 @@ import { useSynth } from './useSynth.js';
 import { useTimers } from './useTimers.js';
 import { pick, starsFor } from './useCheer.js';
 
+// The child's last note rings this long before the success sound.
+const NOTE_RING_MS = 750;
+
 const makePattern = ({ pool, len }) => Array.from({ length: len }, () => pick(pool));
 
 // App plays a short tune; the child plays it back. A slip just replays the tune.
@@ -39,12 +42,13 @@ export function useEchoGame(level, { onRoundWin, onFinish, onRetry }) {
       return;
     }
     if (input + 1 < pattern.length) { setInput(input + 1); return; }
+    setInput(input + 1);
     setPhase('wait');
-    onRoundWin?.();
+    later(() => onRoundWin?.(), NOTE_RING_MS);
     if (round + 1 >= ROUNDS) {
-      later(() => onFinish(starsFor(misses, 1, 4)), 1400);
+      later(() => onFinish(starsFor(misses, 1, 4)), NOTE_RING_MS + 1500);
     } else {
-      later(() => { setRound(round + 1); setPattern(makePattern(cfg)); }, 1500);
+      later(() => { setRound(round + 1); setPattern(makePattern(cfg)); }, NOTE_RING_MS + 1600);
     }
   }, [phase, pattern, input, round, misses, cfg, later, playIt, onRetry, onRoundWin, onFinish]);
 

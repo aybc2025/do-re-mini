@@ -28,7 +28,7 @@ export default function FingersScreen({ onDone, onHome }) {
     let n; do n = pick(pool); while (prev && n === prev.answer);
     return { answer: n };
   }, [pool.length]); // eslint-disable-line react-hooks/exhaustive-deps
-  const game = useSimpleRounds(make, { onRoundWin: () => cheer(), onFinish: onDone });
+  const game = useSimpleRounds(make, { onRoundWin: () => setTimeout(() => cheer(), 600), onFinish: onDone });
   const want = game.question.answer;
 
   useEffect(() => { say(t.fingersPrompt(want)); }, [want, game.round, say, t]);

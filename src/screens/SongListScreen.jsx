@@ -1,4 +1,3 @@
-import Icon from '../components/common/Icon.jsx';
 import { Stars, TopBar } from '../components/common/ui.jsx';
 import { useAppState } from '../hooks/useAppState.jsx';
 import { SONGS } from '../config/songs.js';
@@ -12,10 +11,8 @@ export default function SongListScreen({ onPick, onHome }) {
       <TopBar title={t.songs} onHome={onHome} />
       <div className={st.list}>
         {SONGS.map((song) => {
-          const locked = song.level > progress.level;
           return (
-            <button key={song.id} type="button" className={`${st.song} ${locked ? st.locked : ''}`}
-              onClick={() => !locked && onPick(song.id)} aria-disabled={locked}>
+            <button key={song.id} type="button" className={st.song} onClick={() => onPick(song.id)}>
               <b>{song.title[settings.lang]}</b>
               <span className={st.balls}>
                 {song.notes.slice(0, 7).map(([n], i) => (
@@ -23,9 +20,7 @@ export default function SongListScreen({ onPick, onHome }) {
                 ))}
               </span>
               <span className={st.foot}>
-                {locked
-                  ? <span className={st.lockNote}><Icon name="lock" size={16} />{t.level(song.level)}</span>
-                  : <Stars n={progress.stars[`song:${song.id}`] || 0} size={20} />}
+                <Stars n={progress.stars[`song:${song.id}`] || 0} size={20} />
               </span>
             </button>
           );

@@ -9,5 +9,3 @@
 .balls { display: flex; gap: 4px; direction: ltr; }
 .balls i { width: 18px; height: 18px; border-radius: 50%; background: var(--k); }
 .foot { display: flex; justify-content: space-between; align-items: center; }
-.locked { opacity: 0.45; }
-.lockNote { font-size: var(--fs-label); color: var(--ink2); display: inline-flex; gap: 4px; align-items: center; }

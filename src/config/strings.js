@@ -29,7 +29,6 @@ export const STRINGS = {
     rotate: 'Turn me sideways', rotateSub: 'The piano needs the wide view',
     lessonDone: 'Lesson done!',
     levelUp: (n) => `You reached level ${n}!`,
-    locked: 'Finish more lessons to open',
     // parent corner
     parentCorner: 'Parent corner', close: 'Done',
     childName: "Child's name", namePlaceholder: 'Name',
@@ -79,7 +78,6 @@ export const STRINGS = {
     rotate: 'סובבו אותי הצידה', rotateSub: 'הפסנתר צריך מסך רחב',
     lessonDone: 'השיעור הסתיים!',
     levelUp: (n) => `הגעת לשלב ${n}!`,
-    locked: 'סיימו עוד שיעורים כדי לפתוח',
     parentCorner: 'פינת ההורים', close: 'סיום',
     childName: 'שם הילד/ה', namePlaceholder: 'שם',
     language: 'שפה', noteNames: 'שמות התווים על הקלידים',
